@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Learning Wing | Yousef Khudher</title>
+  <script>try{var t=localStorage.getItem('theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..700&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f3efe7; --bg2: #ece7db; --card: #faf7f0; --surface2: #e7e1d3;
+      --ink: #191713; --text: #191713; --muted: #6d675c;
+      --hairline: rgba(25,23,19,0.14); --border2: rgba(25,23,19,0.28);
+      --red: #b23a2e; --accent: #2f56b0; --purple: #6b46b0; --green: #2e7d4f; --amber: #a06a1c;
+      --grid: rgba(25,23,19,0.045); --grid-strong: rgba(25,23,19,0.075);
+      --tint-ink: rgba(25,23,19,0.07); --tint-blue: rgba(47,86,176,0.1); --tint-blue-strong: rgba(47,86,176,0.3);
+      --tint-red: rgba(178,58,46,0.1); --tint-purple: rgba(107,70,176,0.1); --tint-green: rgba(46,125,79,0.08);
+      --nav-bg: rgba(243,239,231,0.92);
+      --term-bg: #171512; --term-bar: #201d18;
+      color-scheme: light;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme]) {
+        --bg: #171410; --bg2: #1d1915; --card: #201c17; --surface2: #2a251e;
+        --ink: #e8e2d6; --text: #e8e2d6; --muted: #a89f8f;
+        --hairline: rgba(232,226,214,0.14); --border2: rgba(232,226,214,0.3);
+        --red: #e0705c; --accent: #85a3e8; --purple: #b39ddb; --green: #6fbf8f; --amber: #d9a05b;
+        --grid: rgba(232,226,214,0.035); --grid-strong: rgba(232,226,214,0.06);
+        --tint-ink: rgba(232,226,214,0.08); --tint-blue: rgba(133,163,232,0.12); --tint-blue-strong: rgba(133,163,232,0.4);
+        --tint-red: rgba(224,112,92,0.12); --tint-purple: rgba(179,157,219,0.12); --tint-green: rgba(111,191,143,0.1);
+        --nav-bg: rgba(23,20,16,0.92);
+        --term-bg: #0f0d0a; --term-bar: #171310;
+        color-scheme: dark;
+      }
+    }
+    :root[data-theme="dark"] {
+      --bg: #171410; --bg2: #1d1915; --card: #201c17; --surface2: #2a251e;
+      --ink: #e8e2d6; --text: #e8e2d6; --muted: #a89f8f;
+      --hairline: rgba(232,226,214,0.14); --border2: rgba(232,226,214,0.3);
+      --red: #e0705c; --accent: #85a3e8; --purple: #b39ddb; --green: #6fbf8f; --amber: #d9a05b;
+      --grid: rgba(232,226,214,0.035); --grid-strong: rgba(232,226,214,0.06);
+      --tint-ink: rgba(232,226,214,0.08); --tint-blue: rgba(133,163,232,0.12); --tint-blue-strong: rgba(133,163,232,0.4);
+      --tint-red: rgba(224,112,92,0.12); --tint-purple: rgba(179,157,219,0.12); --tint-green: rgba(111,191,143,0.1);
+      --nav-bg: rgba(23,20,16,0.92);
+      --term-bg: #0f0d0a; --term-bar: #171310;
+      color-scheme: dark;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      background-color: var(--bg);
+      background-image:
+        linear-gradient(var(--grid) 1px, transparent 1px),
+        linear-gradient(90deg, var(--grid) 1px, transparent 1px),
+        linear-gradient(var(--grid-strong) 1px, transparent 1px),
+        linear-gradient(90deg, var(--grid-strong) 1px, transparent 1px);
+      background-size: 28px 28px, 28px 28px, 140px 140px, 140px 140px;
+      background-attachment: fixed;
+      color: var(--text); font-family: 'IBM Plex Sans', 'Segoe UI', system-ui, sans-serif;
+      line-height: 1.6; overflow-x: hidden;
+    }
+    body::after { content: ''; position: fixed; top: 0; left: 0; right: 0; height: 3px; z-index: 200; pointer-events: none;
+      background: linear-gradient(90deg, var(--red) 0%, var(--purple) 50%, var(--accent) 100%); }
+    ::selection { background: rgba(107,70,176,0.22); }
+    a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; } }
+
+    nav {
+      position: fixed; top: 3px; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; gap: 1rem; padding: 0.9rem 2rem;
+      background: var(--nav-bg); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--hairline);
+    }
+    .nav-logo { font-family: 'Fraunces', Georgia, serif; font-style: italic; font-weight: 600; font-size: 1.05rem; color: var(--ink); text-decoration: none; }
+    .nav-links { display: flex; gap: 0.2rem; list-style: none; margin-left: auto; }
+    .nav-links a { padding: 0.45rem 0.8rem; border-radius: 2px; color: var(--muted); text-decoration: none;
+      font-family: 'IBM Plex Mono', monospace; font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; transition: color 0.2s; }
+    .nav-links a:hover { color: var(--ink); }
+    .theme-toggle { display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px;
+      background: transparent; border: 1px solid var(--hairline); border-radius: 2px; color: var(--muted); cursor: pointer; }
+    .theme-toggle:hover { color: var(--ink); border-color: var(--border2); }
+    .theme-toggle svg { width: 16px; height: 16px; }
+    .theme-toggle .icon-sun { display: none; }
+    .theme-toggle.is-dark .icon-sun { display: block; }
+    .theme-toggle.is-dark .icon-moon { display: none; }
+    @media(max-width:900px){ .nav-links { display: none; } }
+
+    .learn-hero { max-width: 1150px; margin: 0 auto; padding: 7.5rem 2rem 2.5rem; }
+    .section-label { display: flex; align-items: center; gap: 0.9rem; font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.72rem; color: var(--muted); letter-spacing: 0.18em; text-transform: uppercase; margin-bottom: 0.5rem; }
+    .section-label::after { content: ''; flex: 1; height: 1px; background: var(--hairline); }
+    h1 { font-family: 'Fraunces', Georgia, serif; font-size: clamp(2.2rem, 5vw, 3.4rem); font-weight: 560; letter-spacing: -0.02em; line-height: 1.05; }
+    h1 span { font-style: italic; color: var(--purple); }
+    .learn-hero p { color: var(--muted); max-width: 70ch; margin-top: 0.9rem; font-size: 0.98rem; }
+    .hero-chips { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-top: 1.2rem; }
+    .chip { font-family: 'IBM Plex Mono', monospace; font-size: 0.66rem; letter-spacing: 0.1em; text-transform: uppercase;
+      padding: 0.25rem 0.7rem; border-radius: 2px; border: 1px solid var(--border2); color: var(--muted); }
+
+    .layout { max-width: 1150px; margin: 0 auto; padding: 0 2rem 4rem; display: grid; grid-template-columns: 230px 1fr; gap: 3rem; align-items: start; }
+    @media(max-width:900px){ .layout { grid-template-columns: 1fr; gap: 1.5rem; } }
+    .side { position: sticky; top: 80px; }
+    @media(max-width:900px){ .side { position: static; } }
+    .side-group { margin-bottom: 1.4rem; }
+    .side-group h4 { font-family: 'IBM Plex Mono', monospace; font-size: 0.66rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--purple); margin-bottom: 0.5rem; }
+    .side-group a { display: block; padding: 0.22rem 0 0.22rem 0.8rem; border-left: 1px solid var(--hairline);
+      color: var(--muted); text-decoration: none; font-size: 0.82rem; transition: color 0.15s, border-color 0.15s; }
+    .side-group a:hover { color: var(--ink); border-left-color: var(--ink); }
+    @media(max-width:900px){ .side-group { display: inline-block; margin-right: 1.5rem; vertical-align: top; } }
+
+    .track { margin-bottom: 3.5rem; scroll-margin-top: 90px; }
+    .track-hd { display: flex; align-items: baseline; gap: 1rem; flex-wrap: wrap; border-bottom: 1px solid var(--border2); padding-bottom: 0.7rem; margin-bottom: 1.6rem; }
+    .track-num { font-family: 'IBM Plex Mono', monospace; font-size: 0.8rem; font-weight: 600; color: var(--purple); }
+    .track-hd h2 { font-family: 'Fraunces', Georgia, serif; font-size: 1.7rem; font-weight: 600; }
+    .track-meta { font-family: 'IBM Plex Mono', monospace; font-size: 0.66rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+    .lesson { background: var(--card); border: 1px solid var(--hairline); border-radius: 4px; padding: 1.4rem 1.5rem; margin-bottom: 1.1rem; scroll-margin-top: 90px; }
+    .lesson h3 { font-size: 1.02rem; font-weight: 700; margin-bottom: 0.4rem; }
+    .lesson h3 .ln { font-family: 'IBM Plex Mono', monospace; font-size: 0.72rem; color: var(--purple); font-weight: 600; margin-right: 0.6rem; }
+    .lesson > p { color: var(--muted); font-size: 0.9rem; margin-bottom: 0.8rem; }
+    .code { background: var(--term-bg); border: 1px solid var(--term-bar); border-radius: 6px; padding: 0.8rem 1rem;
+      font-family: 'IBM Plex Mono', monospace; font-size: 0.76rem; line-height: 1.75; color: #c9c2b2;
+      overflow-x: auto; margin-bottom: 0.8rem; white-space: pre; }
+    .code .c-p { color: #6fbf8f; font-weight: 600; }
+    .code .c-c { color: #8a8478; }
+    .code .c-f { color: #d9a05b; }
+    .code .c-s { color: #85a3e8; }
+    .points { list-style: none; margin-bottom: 0.8rem; }
+    .points li { position: relative; padding-left: 1.1rem; color: var(--muted); font-size: 0.85rem; margin-bottom: 0.25rem; }
+    .points li::before { content: ''; position: absolute; left: 0; top: 0.55em; width: 6px; height: 6px; border-radius: 1px; background: var(--accent); }
+    .points li.sec::before { background: var(--red); }
+    .res { font-size: 0.8rem; color: var(--muted); border-top: 1px solid var(--hairline); padding-top: 0.6rem; }
+    .res a { color: var(--accent); text-decoration: none; border-bottom: 1px solid var(--tint-blue-strong); }
+    .res a:hover { color: var(--ink); border-bottom-color: var(--ink); }
+    .res b { font-family: 'IBM Plex Mono', monospace; font-size: 0.62rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); font-weight: 600; margin-right: 0.5rem; }
+
+    footer { border-top: 1px solid var(--hairline); padding: 2rem; text-align: center; color: var(--muted); font-size: 0.78rem; font-family: 'IBM Plex Mono', monospace; }
+    footer a { color: var(--purple); text-decoration: none; }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a class="nav-logo" href="index.html">Yousef Khudher</a>
+  <ul class="nav-links">
+    <li><a href="#linux">Linux</a></li>
+    <li><a href="#net">Networking</a></li>
+    <li><a href="#win">Windows</a></li>
+    <li><a href="#ad">Active Directory</a></li>
+    <li><a href="index.html#learn">&larr; Portfolio</a></li>
+  </ul>
+  <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle dark mode" aria-pressed="false">
+    <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+    <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+  </button>
+</nav>
+
+<header class="learn-hero">
+  <p class="section-label">Learning Wing</p>
+  <h1>The <span>basics</span>, properly.</h1>
+  <p>
+    Original cheat-sheet lessons for the four foundations every security role stands on.
+    Each lesson is a short explanation, the commands that matter, and the points people
+    actually get asked about — followed by free, reputable platforms for going deeper.
+  </p>
+  <div class="hero-chips">
+    <span class="chip">4 tracks</span>
+    <span class="chip">29 lessons</span>
+    <span class="chip">free resources</span>
+    <span class="chip">no signup needed here</span>
+  </div>
+</header>
+
+<div class="layout">
+  <aside class="side">
+    <div class="side-group">
+      <h4>01 Linux</h4>
+      <a href="#l1">Shell &amp; navigation</a>
+      <a href="#l2">Filesystem &amp; paths</a>
+      <a href="#l3">Permissions &amp; ownership</a>
+      <a href="#l4">Users, groups &amp; sudo</a>
+      <a href="#l5">Packages &amp; services</a>
+      <a href="#l6">Processes &amp; signals</a>
+      <a href="#l7">Pipes &amp; text processing</a>
+      <a href="#l8">Networking commands</a>
+    </div>
+    <div class="side-group">
+      <h4>02 Networking</h4>
+      <a href="#n1">Models &amp; encapsulation</a>
+      <a href="#n2">IP &amp; subnetting</a>
+      <a href="#n3">MAC, ARP &amp; switching</a>
+      <a href="#n4">Routing</a>
+      <a href="#n5">DNS &amp; DHCP</a>
+      <a href="#n6">Ports &amp; transport</a>
+      <a href="#n7">Firewalls &amp; NAT</a>
+      <a href="#n8">Troubleshooting &amp; capture</a>
+    </div>
+    <div class="side-group">
+      <h4>03 Windows</h4>
+      <a href="#w1">Editions &amp; architecture</a>
+      <a href="#w2">NTFS &amp; access control</a>
+      <a href="#w3">Users &amp; privileges</a>
+      <a href="#w4">PowerShell basics</a>
+      <a href="#w5">Services &amp; processes</a>
+      <a href="#w6">Registry &amp; persistence</a>
+      <a href="#w7">Networking commands</a>
+      <a href="#w8">Logs &amp; security basics</a>
+    </div>
+    <div class="side-group">
+      <h4>04 Active Directory</h4>
+      <a href="#a1">What AD actually is</a>
+      <a href="#a2">Kerberos &amp; NTLM</a>
+      <a href="#a3">Objects &amp; management</a>
+      <a href="#a4">Group Policy</a>
+      <a href="#a5">Attack &amp; defense awareness</a>
+    </div>
+  </aside>
+
+  <main>
+    <!-- ═══ LINUX ═══ -->
+    <section class="track" id="linux">
+      <div class="track-hd"><span class="track-num">01</span><h2>Linux</h2><span class="track-meta">8 lessons &middot; the operator's daily environment</span></div>
+
+      <article class="lesson" id="l1">
+        <h3><span class="ln">L1</span>The shell &amp; navigation</h3>
+        <p>The shell is a text interface to the kernel: you type a command, it runs a program. Almost everything on Linux is reachable this way, which is why operators live here.</p>
+        <pre class="code"><span class="c-p">$</span> pwd                      <span class="c-c"># where am I?</span>
+<span class="c-p">$</span> ls <span class="c-f">-la</span> /etc              <span class="c-c"># list all, long format</span>
+<span class="c-p">$</span> cd /var/log &amp;&amp; ls
+<span class="c-p">$</span> man ls                   <span class="c-c"># the manual is the source of truth</span></pre>
+        <ul class="points">
+          <li>Tab-completion and <code>history</code> save more time than any trick.</li>
+          <li><code>man &lt;cmd&gt;</code> and <code>&lt;cmd&gt; --help</code> beat memorizing flags.</li>
+          <li class="sec">Commands run with your privileges — understand them before running as root.</li>
+        </ul>
+        <p class="res"><b>Go deeper</b> <a href="https://linuxjourney.com/" target="_blank" rel="noopener">Linux Journey</a> &middot; <a href="https://overthewire.org/wargames/bandit/" target="_blank" rel="noopener">OverTheWire Bandit</a> (learn by playing)</p>
+      </article>
+
+      <article class="lesson" id="l2">
+        <h3><span class="ln">L2</span>Filesystem &amp; paths</h3>
+        <p>Linux has one tree rooted at <code>/</code>. Knowing the standard layout (FHS) tells you where configuration, logs, and user data live before you ever search.</p>
+        <pre class="code"><span class="c-p">$</span> cat /etc/os-release      <span class="c-c"># which distro?</span>
+<span class="c-p">$</span> df <span class="c-f">-h</span>                  <span class="c-c"># disk space per mount</span>
+<span class="c-p">$</span> ls /etc /var /home /tmp</pre>
+        <ul class="points">
+          <li><code>/etc</code> config, <code>/var/log</code> logs, <code>/home</code> users, <code>/tmp</code> world-writable scratch.</li>
+          <li>Absolute paths start at <code>/</code>; relative paths start where you are.</li>
+          <li class="sec">World-writable dirs like <code>/tmp</code> are classic privilege-escalation territory.</li>
+        </ul>
+        <p class="res"><b>Go deeper</b> <a href="https://linuxjourney.com/" target="_blank" rel="noopener">Linux Journey</a> &middot; <a href="https://ubuntu.com/tutorials" target="_blank" rel="noopener">Ubuntu tutorials</a></p>
+      </article>
+
+      <article class="lesson" id="l3">
+        <h3><span class="ln">L3</span>Permissions &amp; ownership</h3>
+        <p>Every file has an owner, a group, and three permission triplets (read/write/execute) for user, group, and others. The numeric form is just those triplets in octal.</p>
+        <pre class="code"><span class="c-p">$</span> ls <span class="c-f">-l</span> secret.txt
+-rw-r----- 1 yousef soc  42 Nov 30 02:00 secret.txt
+<span class="c-p">$</span> chmod <span class="c-f">640</span> secret.txt    <span class="c-c"># rw- r-- ---</span>
+<span class="c-p">$</span> chown yousef:soc secret.txt</pre>
+        <ul class="points">
+          <li><code>755</code> = rwxr-xr-x (dirs/executables), <code>644</code> = rw-r--r-- (plain files).</li>
+          <li>Execute on a directory means "may enter/traverse", not "may run".</li>
+          <li class="sec">SUID/SGID bits run a file as its owner — audit them with <code>find / -perm -4000</code>.</li>
+        </ul>
+        <p class="res"><b>Go deeper</b> <a href="https://linuxjourney.com/" target="_blank" rel="noopener">Linux Journey</a> &middot; <a href="https://ryanstutorials.net/linuxtutorial/" target="_blank" rel="noopener">Ryan's Linux tutorial</a></p>
+      </article>
+
+      <article class="lesson" id="l4">
+        <h3><span class="ln">L4</span>Users, groups &amp; sudo</h3>
+        <p>Identity lives in <code>/etc/passwd</code> (accounts), <code>/etc/shadow</code> (hashes, root-only), and <code>/etc/group</code>. <code>sudo</code> grants temporary elevation per policy in <code>/etc/sudoers</code>.</p>
+        <pre class="code"><span class="c-p">$</span> id                       <span class="c-c"># uid, gid, groups</span>
+<span class="c-p">$</span> sudo <span class="c-f">-l</span>                  <span class="c-c"># what may I elevate to?</span>
+<span class="c-p">$</span> grep yousef /etc/passwd</pre>
+        <ul class="points">
+          <li>UID 0 is root; service accounts usually have nologin shells.</li>
+          <li>Group membership is evaluated at login — re-login after changes.</li>
+          <li class="sec">Misconfigured sudoers (NOPASSWD on editors, tar, vim) is a direct root path.</li>
+        </ul>
+        <p class="res"><b>Go deeper</b> <a href="https://linuxjourney.com/" target="_blank" rel="noopener">Linux Journey</a> &middot; <a href="https://overthewire.org/wargames/bandit/" target="_blank" rel="noopener">OverTheWire Bandit</a></p>
+      </article>
+
+      <article class="lesson" id="l5">
+        <h3><span class="ln">L5</span>Packages &amp; services</h3>
+        <p>Distributions ship software through package managers (apt on Debian/Ubuntu, dnf on Fedora/RHEL). Long-running programs are managed as systemd units.</p>
+        <pre class="code"><span class="c-p">$</span> sudo apt update &amp;&amp; sudo apt install nmap
+<span class="c-p">$</span> systemctl status ssh
+<span class="c-p">$</span> sudo systemctl restart nginx
+<span class="c-p">$</span> journalctl <span class="c-f">-u</span> nginx <span class="c-f">-n</span> 50   <span class="c-c"># last 50 log lines</span></pre>
+        <ul class="points">
+          <li><code>enable</code> = start at boot; <code>start</code> = start now. They are different.</li>
+          <li><code>journalctl</code> is the first place to look when a service misbehaves.</li>
+          <li class="sec">Only install from trusted repos — a package runs install scripts as root.</li>
+        </ul>
+        <p class="res"><b>Go deeper</b> <a href="https://ubuntu.com/tutorials" target="_blank" rel="noopener">Ubuntu tutorials</a> &middot; <a href="https://linuxjourney.com/" target="_blank" rel="noopener">Linux Journey</a></p>
+      </article>
+
+      <article class="lesson" id="l6">
+        <h3><span class="ln">L6</span>Processes &amp; signals</h3>
+        <p>Every running program is a process with a PID and a parent. Signals are how you ask it to stop, reload, or die; jobs control lets you background work in the shell.</p>
+        <pre class="code"><span class="c-p">$</span> ps aux | grep nginx
+<span class="c-p">$</span> top                      <span class="c-c"># live view, q to quit</span>
+<span class="c-p">$</span> kill <span class="c-f">-15</span> 1234            <span class="c-c"># polite terminate</span>
+<span class="c-p">$</span> kill <span class="c-f">-9</span> 1234             <span class="c-c"># force, last resort</span>
+<span class="c-p">$</span> sleep 100 &amp;  jobs        <span class="c-c"># background + list</span></pre>
+        <ul class="points">
+          <li>SIGTERM (15) lets a process clean up; SIGKILL (9) cannot be caught.</li>
+          <li>Zombies are dead children whose parent hasn't reaped them yet.</li>
+          <li class="sec">Unexpected processes or odd parents are a hunting starting point.</li>
+        </ul>
+        <p class="res"><b>Go deeper</b> <a href="https://linuxjourney.com/" target="_blank" rel="noopener">Linux Journey</a> &middot; <a href="https://ryanstutorials.net/linuxtutorial/" target="_blank" rel="noopener">Ryan's Linux tutorial</a></p>
+      </article>
+
+      <article class="lesson" id="l7">
+        <h3><span class="ln">L7</span>Pipes &amp; text processing</h3>
+        <p>Unix philosophy: small tools, composed with pipes. <code>grep</code> filters, <code>cut</code>/<code>awk</code> extract columns, <code>sort | uniq -c</code> counts — this chain answers most log questions.</p>
+        <pre class="code"><span class="c-p">$</span> grep <span class="c-f">-R</span> <span class="c-s">"password"</span> /etc 2&gt;/dev/null
+<span class="c-p">$</span> cat access.log | awk <span class="c-s">'{print $1}'</span> | sort | uniq <span class="c-f">-c</span> | sort <span class="c-f">-nr</span> | head
+<span class="c-p">$</span> sed <span class="c-f">-i</span> <span class="c-s">'s/old/new/g'</span> file.conf</pre>
+        <ul class="points">
+          <li>Redirects: <code>&gt;</code> overwrite, <code>&gt;&gt;</code> append, <code>2&gt;</code> stderr.</li>
+          <li><code>awk '{print $N}'</code> splits on whitespace by default.</li>
+          <li class="sec">The uniq -c chain above is a one-line "top talkers" analysis.</li>
+        </ul>
+        <p class="res"><b>Go deeper</b> <a href="https://linuxcommand.org/tlcl.php" target="_blank" rel="noopener">The Linux Command Line (free book)</a> &middot; <a href="https://linuxjourney.com/" target="_blank" rel="noopener">Linux Journey</a></p>
+      </article>
+
+      <article class="lesson" id="l8">
+        <h3><span class="ln">L8</span>Networking commands</h3>
+        <p>Modern Linux uses <code>ip</code> and <code>ss</code> (the old <code>ifconfig</code>/<code>netstat</code> are deprecated). These four commands answer "what am I, who listens, who talks, where does it go".</p>
+        <pre class="code"><span class="c-p">$</span> ip a                   <span class="c-c"># interfaces + addresses</span>
+<span class="c-p">$</span> ip route               <span class="c-c"># routing table</span>
+<span class="c-p">$</span> ss <span class="c-f">-tulpn</span>              <span class="c-c"># listening sockets + owning process</span>
+<span class="c-p">$</span> sudo tcpdump <span class="c-f">-i</span> eth0 port 80 <span class="c-f">-nn</span></pre>
+        <ul class="points">
+          <li><code>ss -tulpn</code> maps open ports to PIDs — essential for triage.</li>
+          <li><code>ping</code> tests reachability, <code>traceroute</code> shows the path.</li>
+          <li class="sec">Capture only what you're authorized to capture; tcpdump needs root.</li>
+        </ul>
+        <p class="res"><b>Go deeper</b> <a href="https://linuxjourney.com/" target="_blank" rel="noopener">Linux Journey</a> &middot; <a href="https://www.cloudflare.com/learning/" target="_blank" rel="noopener">Cloudflare Learning Center</a></p>
+      </article>
+    </section>
+
+    <!-- ═══ NETWORKING ═══ -->
+    <section class="track" id="net">
+      <div class="track-hd"><span class="track-num">02</span><h2>Networking</h2><span class="track-meta">8 lessons &middot; how packets actually move</span></div>
+
+      <article class="lesson" id="n1">
+        <h3><span class="ln">N1</span>Models &amp; encapsulation</h3>
+        <p>OSI's seven layers are a teaching vocabulary; TCP/IP's four are what runs. Data gains a header at each layer down the stack (encapsulation) and loses it going up.</p>
+        <pre class="code"><span class="c-c"># application data</span>
+<span class="c-c"># + TCP/UDP header  -&gt; segment   (ports)</span>
+<span class="c-c"># + IP header       -&gt; packet    (addresses)</span>
+<span class="c-c"># + Ethernet header -&gt; frame     (MACs)</span>
+<span class="c-p">$</span> traceroute example.com   <span class="c-c"># watch layer 3 hop by hop</span></pre>
+        <ul class="points">
+          <li>Switches read MACs (L2), routers read IPs (L3), firewalls can read ports and payloads (L4–7).</li>
+          <li>"It's a layer 8 problem" = the human/config, not the wire.</li>
+          <li class="sec">Attacks map to layers: ARP spoofing L2, IP spoofing L3, SYN flood L4, SQLi L7.</li>
+        </ul>
+        <p class="res"><b>Go deeper</b> <a href="https://www.cloudflare.com/learning/" target="_blank" rel="noopener">Cloudflare Learning Center</a> &middot; <a href="https://skillsforall.com/" target="_blank" rel="noopener">Cisco Skills for All (free)</a></p>
+      </article>
+
+      <article class="lesson" id="n2">
+        <h3><span class="ln">N2</span>IP &amp; subnetting</h3>
+        <p>An IPv4 address is 32 bits: network part + host part, split by the mask. CIDR <code>/24</code> means 24 network bits, leaving 8 host bits = 254 usable addresses.</p>
+        <pre class="code"><span class="c-c">192.168.1.0/24</span>
+<span class="c-c">  network   192.168.1.0</span>
+<span class="c-c">  usable    192.168.1.1 - 192.168.1.254</span>
+<span class="c-c">  broadcast 192.168.1.255</span>
+<span class="c-p">$</span> ipcalc 192.168.1.0/24</pre>
+        <ul class="points">
+          <li>Private ranges (RFC1918): 10/8, 172.16/12, 192.168/16.</li>
+          <li>Each bit borrowed from hosts doubles subnets and halves their size.</li>
+          <li class="sec">Wrong masks cause "half the network can't talk" outages — check them first.</li>
+        </ul>
+        <p class="res"><b>Go deeper</b> <a href="https://skillsforall.com/" target="_blank" rel="noopener">Cisco Skills for All</a> &middot; <a href="https://www.practicalnetworking.net/" target="_blank" rel="noopener">Practical Networking</a></p>
+      </article>
+
+      <article class="lesson" id="n3">
+        <h3><span class="ln">N3</span>MAC, ARP &amp; switching</h3>
+        <p>Inside one LAN, frames are delivered by MAC address. ARP resolves IP→MAC by broadcast; switches learn which MAC lives on which port and forward only there.</p>
+        <pre class="code"><span class="c-p">$</span> arp <span class="c-f">-a</span>                  <span class="c-c"># IP-to-MAC cache</span>
+<span class="c-p">$</span> ip neigh               <span class="c-c"># same, modern Linux</span></pre>
+        <ul class="points">
+          <li>VLANs split one physical switch into separate broadcast domains.</li>
+          <li>Trunks carry multiple VLANs tagged (802.1Q) between switches.</li>
+          <li class="sec">ARP has no authentication — spoofing it enables man-in-the-middle on a LAN.</li>
+        </ul>
+        <p class="res"><b>Go deeper</b> <a href="https://www.practicalnetworking.net/" target="_blank" rel="noopener">Practical Networking</a> &middot; <a href="https://skillsforall.com/" target="_blank" rel="noopener">Cisco Skills for All</a></p>
+      </article>
+
+      <article class="lesson" id="n4">
+        <h3><span class="ln">N4</span>Routing</h3>
+        <p>Routers move packets between networks using a table of prefixes → next hop. The most specific matching prefix wins; a default route (0.0.0.0/0) catches everything else.</p>
+        <pre class="code"><span class="c-p">$</span> ip route
+default via 192.168.1.1 dev eth0
+192.168.1.0/24 dev eth0 proto kernel scope link
+<span class="c-p">$</span> traceroute <span class="c-f">-n</span> 8.8.8.8</pre>
+        <ul class="points">
+          <li>Static routes are manual; OSPF/BGP exchange routes dynamically.</li>
+          <li>Your gateway is just the next hop for anything off-subnet.</li>
+          <li class="sec">Asymmetric or missing routes look exactly like "the firewall blocked it".</li>
+        </ul>
+        <p class="res"><b>Go deeper</b> <a href="https://skillsforall.com/" target="_blank" rel="noopener">Cisco Skills for All</a> &middot; <a href="https://www.practicalnetworking.net/" target="_blank" rel="noopener">Practical Networking</a></p>
+      </article>
+
+      <article class="lesson" id="n5">
+        <h3><span class="ln">N5</span>DNS &amp; DHCP</h3>
+        <p>DNS translates names to addresses through a chain: local cache → resolver → root → TLD → authoritative. DHCP hands out leases via Discover-Offer-Request-Ack (DORA).</p>
+        <pre class="code"><span class="c-p">$</span> nslookup example.com
+<span class="c-p">$</span> dig <span class="c-f">+short</span> MX example.com
+<span class="c-p">$</span> cat /etc/resolv.conf     <span class="c-c"># which resolver do I use?</span></pre>
+        <ul class="points">
+          <li>Records: A/AAAA (address), CNAME (alias), MX (mail), TXT (verification/SPF).</li>
+          <li>TTL controls caching — changes propagate slowly by design.</li>
+          <li class="sec">DNS is plaintext by default: poisoning and tunneling both abuse that.</li>
+        </ul>
+        <p class="res"><b>Go deeper</b> <a href="https://www.cloudflare.com/learning/dns/what-is-dns/" target="_blank" rel="noopener">Cloudflare: What is DNS?</a> &middot; <a href="https://skillsforall.com/" target="_blank" rel="noopener">Cisco Skills for All</a></p>
+      </article>
+
+      <article class="lesson" id="n6">
+        <h3><span class="ln">N6</span>Ports &amp; transport</h3>
+        <p>TCP is connection-oriented (three-way handshake SYN→SYN/ACK→ACK, reliable, ordered); UDP is fire-and-forget (fast, used by DNS, VoIP, games). Ports identify the service on a host.</p>
+        <pre class="code"><span class="c-c">22 ssh   53 dns   80 http   443 https</span>
+<span class="c-c">445 smb  3389 rdp  3306 mysql  5432 postgres</span>
+<span class="c-p">$</span> ss <span class="c-f">-tulpn</span>              <span class="c-c"># who listens where</span></pre>
+        <ul class="points">
+          <li>0–1023 are well-known; services can run anywhere though.</li>
+          <li>A "closed" port sends RST; a filtered one silently drops — different scan results.</li>
+          <li class="sec">Half-open (SYN) scans exploit the handshake to stay quiet.</li>
+        </ul>
+        <p class="res"><b>Go deeper</b> <a href="https://www.cloudflare.com/learning/" target="_blank" rel="noopener">Cloudflare Learning Center</a> &middot; <a href="https://www.practicalnetworking.net/" target="_blank" rel="noopener">Practical Networking</a></p>
+      </article>
+
+      <article class="lesson" id="n7">
+        <h3><span class="ln">N7</span>Firewalls &amp; NAT</h3>
+        <p>A stateful firewall tracks connections and allows return traffic automatically. NAT rewrites addresses so many private hosts share one public IP (PAT overloads ports).</p>
+        <pre class="code"><span class="c-p">$</span> sudo iptables <span class="c-f">-L -n -v</span>    <span class="c-c"># rules + counters</span>
+<span class="c-p">$</span> sudo nft list ruleset     <span class="c-c"># modern replacement</span></pre>
+        <ul class="points">
+          <li>Rule order matters: first match wins; end with an explicit deny.</li>
+          <li>Stateful ≠ application-aware; a WAF inspects HTTP, a firewall inspects flows.</li>
+          <li class="sec">NAT is not a security control — it hides addresses, it doesn't authenticate.</li>
+        </ul>
+        <p class="res"><b>Go deeper</b> <a href="https://www.cloudflare.com/learning/" target="_blank" rel="noopener">Cloudflare Learning Center</a> &middot; <a href="https://skillsforall.com/" target="_blank" rel="noopener">Cisco Skills for All</a></p>
+      </article>
+
+      <article class="lesson" id="n8">
+        <h3><span class="ln">N8</span>Troubleshooting &amp; capture</h3>
+        <p>Work bottom-up: link → IP → route → DNS → port → application. Capture traffic when logs disagree with reality; filters keep captures readable.</p>
+        <pre class="code"><span class="c-p">$</span> ping 192.168.1.1         <span class="c-c"># L3 local</span>
+<span class="c-p">$</span> ping 8.8.8.8             <span class="c-c"># L3 internet</span>
+<span class="c-p">$</span> nslookup example.com     <span class="c-c"># name resolution</span>
+<span class="c-p">$</span> sudo tcpdump <span class="c-f">-i</span> eth0 <span class="c-s">'tcp port 443'</span> <span class="c-f">-w</span> cap.pcap</pre>
+        <ul class="points">
+          <li>If IP works but names fail, it's DNS — not "the internet".</li>
+          <li>Wireshark filters: <code>ip.addr==x</code>, <code>tcp.flags.syn==1</code>, <code>dns</code>.</li>
+          <li class="sec">Beacons, scans, and exfil have recognizable capture signatures.</li>
+        </ul>
+        <p class="res"><b>Go deeper</b> <a href="https://www.practicalnetworking.net/" target="_blank" rel="noopener">Practical Networking</a> &middot; <a href="https://www.cloudflare.com/learning/" target="_blank" rel="noopener">Cloudflare Learning Center</a></p>
+      </article>
+    </section>
+
+    <!-- ═══ WINDOWS ═══ -->
+    <section class="track" id="win">
+      <div class="track-hd"><span class="track-num">03</span><h2>Windows</h2><span class="track-meta">8 lessons &middot; the enterprise endpoint</span></div>
+
+      <article class="lesson" id="w1">
+        <h3><span class="ln">W1</span>Editions &amp; architecture</h3>
+        <p>Windows NT family (10/11, Server) shares one kernel: user mode vs kernel mode, sessions per logon, and subsystems like Win32. Editions differ in features, not fundamentals.</p>
+        <pre class="code"><span class="c-p">C:\&gt;</span> systeminfo             <span class="c-c"># OS, build, hotfixes, domain</span>
+<span class="c-p">C:\&gt;</span> winver                 <span class="c-c"># edition + build dialog</span>
+<span class="c-p">C:\&gt;</span> hostname &amp; whoami</pre>
+        <ul class="points">
+          <li>Server adds roles (AD DS, DNS, DHCP); client adds desktop experience.</li>
+          <li>Build number matters more than "Windows 10" for patch/bug questions.</li>
+          <li class="sec">systeminfo's hotfix list is a quick patch-gap assessment.</li>
+        </ul>
+        <p class="res"><b>Go deeper</b> <a href="https://learn.microsoft.com/en-us/training/" target="_blank" rel="noopener">Microsoft Learn (free)</a> &middot; <a href="https://learn.microsoft.com/en-us/windows/" target="_blank" rel="noopener">Windows docs</a></p>
+      </article>
+
+      <article class="lesson" id="w2">
+        <h3><span class="ln">W2</span>NTFS &amp; access control</h3>
+        <p>NTFS permissions are ACLs of allow/deny entries per principal; share permissions apply only over the network. Effective access is the intersection — the most restrictive wins.</p>
+        <pre class="code"><span class="c-p">C:\&gt;</span> icacls C:\Data
+<span class="c-p">C:\&gt;</span> icacls C:\Data /grant SOC:(OI)(CI)R
+<span class="c-p">C:\&gt;</span> net share               <span class="c-c"># what's exposed over SMB</span></pre>
+        <ul class="points">
+          <li>Deny overrides allow; inheritance flows from parent folders.</li>
+          <li>(OI)(CI) = object/container inherit — files/subfolders get the ACE.</li>
+          <li class="sec">Writable share + executable content = classic lateral-movement drop point.</li>
+        </ul>
+        <p class="res"><b>Go deeper</b> <a href="https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/understand-security-identifiers" target="_blank" rel="noopener">Microsoft Learn: ACLs &amp; SIDs</a></p>
+      </article>
+
+      <article class="lesson" id="w3">
+        <h3><span class="ln">W3</span>Users &amp; privileges</h3>
+        <p>Accounts are local or domain; each logon gets a token listing SIDs and privileges. UAC splits admin tokens into filtered/full — "Run as administrator" elevates the latter.</p>
+        <pre class="code"><span class="c-p">C:\&gt;</span> whoami /priv           <span class="c-c"># enabled privileges</span>
+<span class="c-p">C:\&gt;</span> whoami /groups
+<span class="c-p">C:\&gt;</span> net user               <span class="c-c"># local accounts</span>
+<span class="c-p">C:\&gt;</span> net localgroup administrators</pre>
+        <ul class="points">
+          <li>Privileges (SeDebugPrivilege, SeImpersonatePrivilege) ≠ file permissions.</li>
+          <li>Standard users can't write to Program Files or HKLM — by design.</li>
+          <li class="sec">SeImpersonate + a service account is the potato-family escalation path.</li>
+        </ul>
+        <p class="res"><b>Go deeper</b> <a href="https://learn.microsoft.com/en-us/windows/win32/secauthz/privileges" target="_blank" rel="noopener">Microsoft Learn: Privileges</a></p>
+      </article>
+
+      <article class="lesson" id="w4">
+        <h3><span class="ln">W4</span>PowerShell basics</h3>
+        <p>PowerShell pipes objects, not text: <code>Verb-Noun</code> cmdlets emit .NET objects you can filter, sort, and select without parsing strings. It is the admin and attacker language of Windows.</p>
+        <pre class="code"><span class="c-p">PS&gt;</span> Get-Service | Where-Object Status <span class="c-f">-eq</span> <span class="c-s">'Running'</span>
+<span class="c-p">PS&gt;</span> Get-Process | Sort-Object CPU <span class="c-f">-Descending</span> | Select-Object <span class="c-f">-First</span> 5
+<span class="c-p">PS&gt;</span> Get-ChildItem C:\Users <span class="c-f">-Recurse</span> <span class="c-f">-Filter</span> <span class="c-s">*.kdbx</span></pre>
+        <ul class="points">
+          <li><code>Get-Help cmdlet -Examples</code> is the fastest way to learn any cmdlet.</li>
+          <li>Execution policy is a safety belt, not a security boundary.</li>
+          <li class="sec">Script-block logging (4104) is how defenders see what actually ran.</li>
+        </ul>
+        <p class="res"><b>Go deeper</b> <a href="https://learn.microsoft.com/en-us/training/paths/powershell/" target="_blank" rel="noopener">Microsoft Learn: PowerShell path</a></p>
+      </article>
+
+      <article class="lesson" id="w5">
+        <h3><span class="ln">W5</span>Services &amp; processes</h3>
+        <p>The Service Control Manager starts background services at boot under chosen accounts; processes live in sessions with tokens. Sysinternals tools expose what Task Manager hides.</p>
+        <pre class="code"><span class="c-p">C:\&gt;</span> sc query type= service state= all
+<span class="c-p">C:\&gt;</span> tasklist /svc           <span class="c-c"># process-to-service map</span>
+<span class="c-p">PS&gt;</span> Get-CimInstance Win32_Service | Select Name,StartName,PathName</pre>
+        <ul class="points">
+          <li>Services running as LocalSystem are high-value targets.</li>
+          <li>Autoruns, Process Explorer, Procmon = the triage trio.</li>
+          <li class="sec">Unquoted service paths and weak service ACLs are persistence/escalation classics.</li>
+        </ul>
+        <p class="res"><b>Go deeper</b> <a href="https://learn.microsoft.com/en-us/sysinternals/" target="_blank" rel="noopener">Sysinternals docs</a> &middot; <a href="https://learn.microsoft.com/en-us/training/" target="_blank" rel="noopener">Microsoft Learn</a></p>
+      </article>
+
+      <article class="lesson" id="w6">
+        <h3><span class="ln">W6</span>Registry &amp; persistence</h3>
+        <p>The registry is a hierarchical config database (HKLM machine-wide, HKCU per-user). Run keys, services, and scheduled tasks are the legitimate — and abused — autostart locations.</p>
+        <pre class="code"><span class="c-p">C:\&gt;</span> reg query HKCU\Software\Microsoft\Windows\CurrentVersion\Run
+<span class="c-p">C:\&gt;</span> reg query HKLM\...\Run
+<span class="c-p">PS&gt;</span> Get-ScheduledTask | Where State <span class="c-f">-eq</span> <span class="c-s">'Ready'</span></pre>
+        <ul class="points">
+          <li>HKCU Run executes at user logon; HKLM Run at any logon (needs admin to write).</li>
+          <li>Always export a key before editing: <code>reg export ... backup.reg</code>.</li>
+          <li class="sec">Autoruns' "hide Microsoft entries" view is the fastest persistence hunt.</li>
+        </ul>
+        <p class="res"><b>Go deeper</b> <a href="https://learn.microsoft.com/en-us/troubleshoot/windows-server/performance/windows-registry-advanced-users" target="_blank" rel="noopener">Microsoft: registry for advanced users</a></p>
+      </article>
+
+      <article class="lesson" id="w7">
+        <h3><span class="ln">W7</span>Networking commands</h3>
+        <p>Windows ships its own stack of diagnostics: ipconfig for addressing, nslookup for DNS, netstat for sockets, and Test-NetConnection for port-level reachability with a clean object output.</p>
+        <pre class="code"><span class="c-p">C:\&gt;</span> ipconfig /all
+<span class="c-p">C:\&gt;</span> nslookup example.com
+<span class="c-p">C:\&gt;</span> netstat <span class="c-f">-ano</span> | findstr LISTENING
+<span class="c-p">PS&gt;</span> Test-NetConnection example.com <span class="c-f">-Port</span> 443</pre>
+        <ul class="points">
+          <li><code>ipconfig /flushdns</code> clears the resolver cache after DNS changes.</li>
+          <li>netstat's last column is the PID — cross-reference with tasklist.</li>
+          <li class="sec">Unexpected LISTENING on 4444/8080 deserves a process lookup immediately.</li>
+        </ul>
+        <p class="res"><b>Go deeper</b> <a href="https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/windows-commands" target="_blank" rel="noopener">Microsoft: Windows commands reference</a></p>
+      </article>
+
+      <article class="lesson" id="w8">
+        <h3><span class="ln">W8</span>Logs &amp; security basics</h3>
+        <p>Windows records security-relevant activity in event logs; Sysmon adds process/network detail. A handful of IDs cover most investigations: logons, failures, process creation, service installs.</p>
+        <pre class="code"><span class="c-c">4624 logon   4625 failed logon   4688 process create</span>
+<span class="c-c">7045 service installed   4104 PS script block</span>
+<span class="c-p">PS&gt;</span> Get-WinEvent <span class="c-f">-FilterHashtable</span> @{LogName=<span class="c-s">'Security'</span>;Id=4625} <span class="c-f">-MaxEvents</span> 5</pre>
+        <ul class="points">
+          <li>Logon types matter: 2 interactive, 3 network, 10 RDP.</li>
+          <li>Enable process-creation auditing with command lines (4688) — off by default.</li>
+          <li class="sec">Brute force = 4625 bursts; lateral movement = 4624 type 3 from odd sources.</li>
+        </ul>
+        <p class="res"><b>Go deeper</b> <a href="https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/appendix-l--events-to-monitor" target="_blank" rel="noopener">Microsoft: events to monitor</a> &middot; <a href="https://learn.microsoft.com/en-us/sysinternals/downloads/sysmon" target="_blank" rel="noopener">Sysmon</a></p>
+      </article>
+    </section>
+
+    <!-- ═══ ACTIVE DIRECTORY ═══ -->
+    <section class="track" id="ad">
+      <div class="track-hd"><span class="track-num">04</span><h2>Active Directory</h2><span class="track-meta">5 lessons &middot; the enterprise identity fabric</span></div>
+
+      <article class="lesson" id="a1">
+        <h3><span class="ln">A1</span>What AD actually is</h3>
+        <p>AD DS is a LDAP-backed directory plus Kerberos authentication plus DNS, replicated across domain controllers. Domains group objects; forests group domains; OUs group objects for policy and delegation.</p>
+        <pre class="code"><span class="c-p">C:\&gt;</span> nltest /dsgetdc:corp.local
+<span class="c-p">C:\&gt;</span> echo %USERDNSDOMAIN%
+<span class="c-p">PS&gt;</span> Get-ADDomain | Select DNSRoot,DomainMode,PDCEmulator</pre>
+        <ul class="points">
+          <li>Trusts let users in one domain access resources in another.</li>
+          <li>Sites map to physical networks and control replication traffic.</li>
+          <li class="sec">Whoever controls DCs controls every identity in the domain.</li>
+        </ul>
+        <p class="res"><b>Go deeper</b> <a href="https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/get-started/virtual-dc/active-directory-domain-services-overview" target="_blank" rel="noopener">Microsoft: AD DS overview</a></p>
+      </article>
+
+      <article class="lesson" id="a2">
+        <h3><span class="ln">A2</span>Kerberos &amp; NTLM</h3>
+        <p>Kerberos uses tickets: authenticate once to the KDC for a TGT, then request service tickets (TGS) per service identified by its SPN. NTLM is the older challenge-response fallback.</p>
+        <pre class="code"><span class="c-p">C:\&gt;</span> klist                  <span class="c-c"># my cached tickets</span>
+<span class="c-p">C:\&gt;</span> klist purge            <span class="c-c"># drop them (troubleshooting)</span>
+<span class="c-p">PS&gt;</span> Get-ADUser <span class="c-f">-Filter</span> {ServicePrincipalName <span class="c-f">-like</span> <span class="c-s">"*"</span>} <span class="c-f">-Properties</span> ServicePrincipalName</pre>
+        <ul class="points">
+          <li>Tickets are time-limited; clock skew &gt;5 min breaks auth.</li>
+          <li>SPNs tie a service to an account — the basis of Kerberoasting.</li>
+          <li class="sec">NTLM relay works because NTLM lacks mutual authentication; prefer Kerberos + signing.</li>
+        </ul>
+        <p class="res"><b>Go deeper</b> <a href="https://learn.microsoft.com/en-us/windows-server/security/kerberos/kerberos-authentication-overview" target="_blank" rel="noopener">Microsoft: Kerberos overview</a> &middot; <a href="https://adsecurity.org/" target="_blank" rel="noopener">ADSecurity.org</a></p>
+      </article>
+
+      <article class="lesson" id="a3">
+        <h3><span class="ln">A3</span>Objects &amp; management</h3>
+        <p>Users, computers, groups, and OUs are directory objects with attributes and ACLs. Day-to-day admin is PowerShell AD cmdlets or ADUC; delegation grants rights over OUs without domain admin.</p>
+        <pre class="code"><span class="c-p">PS&gt;</span> Get-ADUser <span class="c-f">-Filter</span> * <span class="c-f">-Properties</span> LastLogonDate | Sort LastLogonDate
+<span class="c-p">PS&gt;</span> Get-ADGroupMember <span class="c-s">'Domain Admins'</span>
+<span class="c-p">PS&gt;</span> Search-ADAccount <span class="c-f">-AccountInactive</span> <span class="c-f">-TimeSpan</span> 90.00:00:00</pre>
+        <ul class="points">
+          <li>Group nesting grants rights transitively — audit nested members.</li>
+          <li>Stale accounts and computers are attack surface; disable, don't delete blindly.</li>
+          <li class="sec">ACLs on objects (GenericAll, WriteDACL) are escalation paths, not just "permissions".</li>
+        </ul>
+        <p class="res"><b>Go deeper</b> <a href="https://learn.microsoft.com/en-us/powershell/module/activedirectory/" target="_blank" rel="noopener">Microsoft: AD PowerShell module</a></p>
+      </article>
+
+      <article class="lesson" id="a4">
+        <h3><span class="ln">A4</span>Group Policy</h3>
+        <p>GPOs apply settings in order: Local → Site → Domain → OU (LSDOU), with enforcement and blocking modifiers. Security filtering and WMI filters narrow who actually receives a policy.</p>
+        <pre class="code"><span class="c-p">C:\&gt;</span> gpresult /h report.html   <span class="c-c"># what applied to me, and why</span>
+<span class="c-p">C:\&gt;</span> gpupdate /force
+<span class="c-p">PS&gt;</span> Get-GPO <span class="c-f">-All</span> | Select DisplayName,Id</pre>
+        <ul class="points">
+          <li>Computer settings apply at boot, user settings at logon (plus background refresh).</li>
+          <li>Baselines (password policy, audit policy, LAPS) are usually domain-level GPOs.</li>
+          <li class="sec">Write access to a GPO linked to DCs = domain compromise; audit GPO ACLs.</li>
+        </ul>
+        <p class="res"><b>Go deeper</b> <a href="https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/group-policy/group-policy-overview" target="_blank" rel="noopener">Microsoft: Group Policy overview</a></p>
+      </article>
+
+      <article class="lesson" id="a5">
+        <h3><span class="ln">A5</span>Attack &amp; defense awareness</h3>
+        <p>Most AD attacks abuse legitimate features: requestable service tickets (Kerberoasting), pre-auth-less accounts (AS-REP), replication rights (DCSync), delegation misconfigurations. Defense is tiering, least privilege, and logging.</p>
+        <pre class="code"><span class="c-c">Kerberoasting : request TGS for SPN accounts, crack offline</span>
+<span class="c-c">AS-REP roast  : accounts with DONT_REQ_PREAUTH</span>
+<span class="c-c">DCSync        : DS-Replication-Get-Changes-All rights</span>
+<span class="c-p">PS&gt;</span> Get-ADUser <span class="c-f">-Filter</span> {DoesNotRequirePreAuth <span class="c-f">-eq</span> $true}</pre>
+        <ul class="points">
+          <li>Mitigations: long random service-account passwords, gMSAs, pre-auth on everywhere.</li>
+          <li>Tier admin accounts (T0/T1/T2), LAPS for local admins, restrict replication rights.</li>
+          <li class="sec">Monitor 4768/4769 (Kerberos), 4662 (replication), 4728/4732 (group changes).</li>
+        </ul>
+        <p class="res"><b>Go deeper</b> <a href="https://adsecurity.org/" target="_blank" rel="noopener">ADSecurity.org</a> &middot; <a href="https://learn.microsoft.com/en-us/security/compass/overview" target="_blank" rel="noopener">Microsoft security compass</a></p>
+      </article>
+    </section>
+  </main>
+</div>
+
+<footer>
+  Field Dossier &middot; Learning Wing &mdash; original lessons by <a href="index.html">Yousef Khudher</a> &middot; resources link to their respective free platforms
+</footer>
+
+<script>
+  (function() {
+    const root = document.documentElement;
+    const btn = document.getElementById('themeToggle');
+    const mq = window.matchMedia('(prefers-color-scheme: dark)');
+    function isDark() {
+      const t = root.getAttribute('data-theme');
+      return t ? t === 'dark' : mq.matches;
+    }
+    function sync() {
+      const dark = isDark();
+      btn.classList.toggle('is-dark', dark);
+      btn.setAttribute('aria-pressed', String(dark));
+      btn.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
+    }
+    btn.addEventListener('click', () => {
+      const next = isDark() ? 'light' : 'dark';
+      root.setAttribute('data-theme', next);
+      try { localStorage.setItem('theme', next); } catch (e) {}
+      sync();
+    });
+    mq.addEventListener('change', sync);
+    sync();
+  })();
+</script>
+</body>
+</html>
